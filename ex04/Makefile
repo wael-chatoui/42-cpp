@@ -23,4 +23,14 @@ fclean: clean
 	rm -f $(NAME)
 re: fclean
 	$(MAKE) all
-.PHONY: all clean fclean re
+test: $(NAME)
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' 0; \
+	printf 'aaaaa\n' > "$$work/input"; \
+	./$(NAME) "$$work/input" aa X; \
+	printf 'XXa\n' | cmp - "$$work/input.replace"; \
+	mkdir "$$work/folder"; \
+	if ./$(NAME) "$$work/folder" a b 2>/dev/null; then exit 1; fi; \
+	test ! -e "$$work/folder.replace"; \
+	echo "replace tests passed"
+
+.PHONY: all clean fclean re test
