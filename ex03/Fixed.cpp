@@ -104,12 +104,22 @@ Fixed Fixed::operator-(Fixed const &other) const
 
 Fixed Fixed::operator*(Fixed const &other) const
 {
-    return Fixed(toFloat() * other.toFloat());
+    Fixed result;
+    double raw = static_cast<double>(_rawBits) * other._rawBits
+        / (1 << _fractionalBits);
+
+    result.setRawBits(static_cast<int>(raw + (raw < 0 ? -0.5 : 0.5)));
+    return result;
 }
 
 Fixed Fixed::operator/(Fixed const &other) const
 {
-    return Fixed(toFloat() / other.toFloat());
+    Fixed result;
+    double raw = static_cast<double>(_rawBits) * (1 << _fractionalBits)
+        / other._rawBits;
+
+    result.setRawBits(static_cast<int>(raw + (raw < 0 ? -0.5 : 0.5)));
+    return result;
 }
 
 Fixed &Fixed::operator++(void)
