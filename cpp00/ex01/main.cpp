@@ -18,7 +18,7 @@ static bool	is_empty(const std::string &str) {
 
 static bool	get_field(const std::string &prompt, std::string &field) {
 	while (1) {
-		std::cout << prompt;
+		std::cout << prompt << std::endl;
 		if (!std::getline(std::cin, field))
 			return false;
 		if (!is_empty(field))
@@ -34,7 +34,7 @@ int main(void) {
 
 	while (1)
 	{
-		std::cout << "Enter a command (ADD, SEARCH, EXIT): ";
+		std::cout << "Enter a command (ADD, SEARCH, EXIT):" << std::endl;
 		if (!std::getline(std::cin, command))
 			break;
 		if (command == "ADD") {
@@ -45,11 +45,11 @@ int main(void) {
 			std::string	phoneNumber;
 			std::string	darkestSecret;
 
-			if (!get_field("First name: ", firstName)
-				|| !get_field("Last name: ", lastName)
-				|| !get_field("Nickname: ", nickName)
-				|| !get_field("Phone number: ", phoneNumber)
-				|| !get_field("Darkest secret: ", darkestSecret))
+			if (!get_field("First name:", firstName)
+				|| !get_field("Last name:", lastName)
+				|| !get_field("Nickname:", nickName)
+				|| !get_field("Phone number:", phoneNumber)
+				|| !get_field("Darkest secret:", darkestSecret))
 				break;
 			contactToAdd.setFirstName(firstName);
 			contactToAdd.setLastName(lastName);

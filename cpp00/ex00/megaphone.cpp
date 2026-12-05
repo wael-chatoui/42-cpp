@@ -23,10 +23,10 @@ int main(int ac, char **av)
     j = 0;
     while (av[i][j]) 
     {
-      std::cout << (char)std::toupper(av[i][j]);
+      std::cout << static_cast<char>(std::toupper(
+          static_cast<unsigned char>(av[i][j])));
       j++;
     }
-    std::cout << " ";
     i++;
   }
   std::cout << std::endl;
