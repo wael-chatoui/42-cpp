@@ -12,6 +12,7 @@ Dog &Dog::operator=(Dog const &other)
 {
     if (this != &other)
     {
+        Animal::operator=(other);
         *_brain = *other._brain;
     }
     return *this;
